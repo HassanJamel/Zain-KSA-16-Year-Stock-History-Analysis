@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zain KSA — Stock Analysis Dashboard</title>
+  <meta name="description" content="Interactive stock analysis dashboard for Mobile Telecommunications Company Saudi Arabia (Zain KSA). Historical price charts, technical indicators, and performance metrics from 2010 to 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <span class="loading-text">Analyzing 16 years of market data…</span>
+  </div>
+
+  <div class="container">
+
+    <!-- ===== Header ===== -->
+    <header class="header" id="header">
+      <div class="header-content">
+        <div class="header-left">
+          <h1 class="header-title">📡 Zain KSA</h1>
+          <p class="header-subtitle">Mobile Telecommunications Company Saudi Arabia — Stock Analysis Dashboard</p>
+          <p class="header-subtitle" id="header-date-range" style="margin-top:0.15rem;"></p>
+        </div>
+        <div class="header-badge">
+          <span class="dot"></span>
+          <span id="header-record-count">— records</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Metric Cards ===== -->
+    <section class="metrics-grid" id="metrics-grid">
+
+      <div class="metric-card">
+        <span class="metric-label">Current Price</span>
+        <span class="metric-value" id="metric-current-price">—</span>
+        <span class="metric-sub" id="metric-current-price-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">All-Time High</span>
+        <span class="metric-value" id="metric-ath">—</span>
+        <span class="metric-sub" id="metric-ath-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">All-Time Low</span>
+        <span class="metric-value" id="metric-atl">—</span>
+        <span class="metric-sub" id="metric-atl-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">52-Week High</span>
+        <span class="metric-value" id="metric-52w-high">—</span>
+        <span class="metric-sub" id="metric-52w-high-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">52-Week Low</span>
+        <span class="metric-value" id="metric-52w-low">—</span>
+        <span class="metric-sub" id="metric-52w-low-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Trading Days</span>
+        <span class="metric-value" id="metric-trading-days">—</span>
+        <span class="metric-sub" id="metric-trading-days-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Total Return</span>
+        <span class="metric-value" id="metric-total-return">—</span>
+        <span class="metric-sub" id="metric-total-return-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">CAGR</span>
+        <span class="metric-value" id="metric-cagr">—</span>
+        <span class="metric-sub" id="metric-cagr-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Max Drawdown</span>
+        <span class="metric-value" id="metric-max-drawdown">—</span>
+        <span class="metric-sub" id="metric-max-drawdown-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Annualized Volatility</span>
+        <span class="metric-value" id="metric-volatility">—</span>
+        <span class="metric-sub" id="metric-volatility-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Sharpe Ratio</span>
+        <span class="metric-value" id="metric-sharpe">—</span>
+        <span class="metric-sub" id="metric-sharpe-sub"></span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Avg Daily Volume</span>
+        <span class="metric-value" id="metric-avg-volume">—</span>
+        <span class="metric-sub" id="metric-avg-volume-sub"></span>
+      </div>
+
+    </section>
+
+    <!-- ===== Price Chart ===== -->
+    <section class="chart-section">
+      <h2 class="section-title">Price History &amp; Moving Averages</h2>
+      <div class="chart-container tall" id="chart-price"></div>
+    </section>
+
+    <!-- ===== Volume Chart ===== -->
+    <section class="chart-section">
+      <h2 class="section-title">Trading Volume</h2>
+      <div class="chart-container" id="chart-volume"></div>
+    </section>
+
+    <!-- ===== Candlestick Chart ===== -->
+    <section class="chart-section">
+      <h2 class="section-title">Candlestick Chart (Last 6 Months)</h2>
+      <div class="chart-container medium" id="chart-candlestick"></div>
+    </section>
+
+    <!-- ===== Row: Returns + Volatility ===== -->
+    <div class="chart-grid-2">
+      <section class="chart-section">
+        <h2 class="section-title">Returns Distribution</h2>
+        <div class="chart-container medium" id="chart-returns"></div>
+      </section>
+      <section class="chart-section">
+        <h2 class="section-title">Rolling Volatility (30 &amp; 90 Day)</h2>
+        <div class="chart-container medium" id="chart-volatility"></div>
+      </section>
+    </div>
+
+    <!-- ===== Row: YoY + RSI ===== -->
+    <div class="chart-grid-2">
+      <section class="chart-section">
+        <h2 class="section-title">Year-over-Year Returns</h2>
+        <div class="chart-container medium" id="chart-yoy"></div>
+      </section>
+      <section class="chart-section">
+        <h2 class="section-title">RSI (14-Day)</h2>
+        <div class="chart-container medium" id="chart-rsi"></div>
+      </section>
+    </div>
+
+    <!-- ===== Crossover Signals Table ===== -->
+    <section class="chart-section">
+      <h2 class="section-title">Crossover Signals (Golden &amp; Death Crosses)</h2>
+      <div class="table-wrapper">
+        <table class="data-table" id="signals-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Signal</th>
+              <th>SMA 50</th>
+              <th>SMA 200</th>
+              <th>Close Price</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-signals">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== YoY Performance Table ===== -->
+    <section class="chart-section">
+      <h2 class="section-title">Year-over-Year Performance</h2>
+      <div class="table-wrapper">
+        <table class="data-table" id="yoy-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Open</th>
+              <th>Close</th>
+              <th>High</th>
+              <th>Low</th>
+              <th>Return (%)</th>
+              <th>Avg Volume</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-yoy">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <p>Zain KSA Stock Analysis Dashboard &middot; Data: March 2010 – January 2026 &middot; Built with Plotly.js</p>
+    </footer>
+
+  </div>
+
+  <!-- Plotly.js CDN -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
